@@ -1,0 +1,9 @@
+node_modules/
+dist/
+usb-stick/
+
+# rehearsal doc: spoken draft + Q&A prep, stays local
+presentation.md
+
+# page-image exports (npm run export -- --format png)
+slide-png/

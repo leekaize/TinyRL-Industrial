@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build the VitePress site and deploy it to Cloudflare Pages (direct upload).
+# Build the VitePress site + the Slidev deck and deploy both to Cloudflare
+# Pages (direct upload): docs at /, slides at /slides/.
 # Run from anywhere; the script cd's to docs/ where package.json lives.
 #
 # First-time setup (once):
@@ -26,8 +27,16 @@ node parse_diagrams.mjs
 echo "==> building docs"
 npm run build
 
+echo "==> building slides (base /slides/ so the deck mounts under the docs site)"
+(cd ../slides && npx slidev build --base /slides/)
+
+echo "==> mounting the deck under the docs dist"
+rm -rf .vitepress/dist/slides
+cp -r ../slides/dist .vitepress/dist/slides
+
 echo "==> deploying to Cloudflare Pages (project: $PROJECT)"
 npx wrangler pages deploy .vitepress/dist --project-name "$PROJECT" --commit-dirty=true
 
 echo "==> done: https://tinyrl-industrial.pages.dev"
 echo "    custom domain (once set in the dashboard): https://tinyrl-industrial.leekaize.com"
+echo "    slides: https://tinyrl-industrial.leekaize.com/slides/"

@@ -18,7 +18,8 @@ export default withMermaid(defineConfig({
       { text: 'Guide', link: '/guide/', activeMatch: '/guide/' },
       { text: 'System', link: '/system/architecture', activeMatch: '/system/' },
       { text: 'Research', link: '/research/questions', activeMatch: '/research/' },
-      { text: 'Reference', link: '/reference/tests', activeMatch: '/reference/' }
+      { text: 'Reference', link: '/reference/tests', activeMatch: '/reference/' },
+      { text: 'Slides', link: 'https://tinyrl-industrial.leekaize.com/slides/' }
     ],
     sidebar: {
       '/guide/': [

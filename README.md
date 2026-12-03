@@ -32,6 +32,7 @@ The full documentation lives in [`docs/`](docs/) and is published at
 | [System](docs/system/) | node architecture, the TinyRL stack on ESP32-S3, MQTT contract, algorithms, enhancements |
 | [Research](docs/research/) | research questions, design decisions, results and figures, literature |
 | [Reference](docs/reference/) | tests and validation, repository layout, references |
+| [Slides](https://tinyrl-industrial.leekaize.com/slides/) | the ENG40008 presentation deck (source in [`slides/`](slides/)) |
 
 Key files:
 
