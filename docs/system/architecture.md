@@ -35,7 +35,6 @@ flowchart LR
 | JSON writer | `json_mini.h` | tiny JSON writer for payloads |
 | TRNG shim | `esp_shim.c` | getentropy -> esp_random (TinyRL TRNG on ESP32) |
 
-(README.md L269-318.)
 
 ## One second in the life of a node (the 1 Hz data path)
 
@@ -59,7 +58,7 @@ The split protects labels from network drift: centroids live in a space that sto
 ```mermaid
 flowchart TD
     B0[boot] --> B1[mount LittleFS]
-    B1 --> B2{"model.bin v4 loads?"}
+    B1 --> B2{"model.bin loads (era-locked)?"}
     B2 -- "no file or bad magic" --> IDLE["IDLE: wait for s or start"]
     B2 -- "yes, was mid-CAL" --> CAL["restart CAL, keep the net"]
     B2 -- "yes, theta ready" --> B3{"net.bin loads, topology matches?"}

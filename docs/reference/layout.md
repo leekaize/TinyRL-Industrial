@@ -1,16 +1,15 @@
 # Repository layout
 
-Everything is verified against the working tree (2026-11-25). `TinyRL/` is the git submodule (`TinyRL/src`: the learning library); `docs/` is this site.
+Everything is verified against the working tree (2026-12-07). `TinyRL/` is the git submodule (`TinyRL/src`: the learning library); `docs/` is this site.
 
 ```text
 ├── README.md                         integration manual
-├── ARCHITECTURE.md                   node internals + the TinyRL stack on ESP32-S3
 ├── RESEARCH.md                       RQs, metric set, design decisions, append-only
 │                                     experiment log, literature anchors
-├── ENHANCEMENTS.md                   what nodes/core adds over the base learner
 ├── platformio.ini                    src_dir = nodes; one env per node-config
-├── package.json                      docs-site scripts (vitepress)
+├── .gitmodules                       the TinyRL submodule pointer
 │
+├── boards/                           board definitions (freenove_esp32_s3_wroom.json)
 ├── nodes/
 │   ├── core/                         GENERAL CORE - sensor-agnostic, 11 modules
 │   │   ├── sensor_interface.h        ISensorNode contract every sensor implements
@@ -33,7 +32,7 @@ Everything is verified against the working tree (2026-11-25). `TinyRL/` is the g
 │   ├── vfd_g100_node/main.cpp        node identity (EDIT HERE)
 │   ├── vibration_node/main.cpp       node identity (EDIT HERE)
 │   ├── _template/README.md           template for the next node folder
-│   └── README.md                     the core/sensor split, port recipe, lifecycle
+│   └── vfd_g100_node/README.md       node-specific notes
 │
 ├── dashboard/
 │   └── flows.json                    Node-RED operator dashboard (one sheet, 38 nodes)
@@ -71,6 +70,7 @@ Everything is verified against the working tree (2026-11-25). `TinyRL/` is the g
 │                                     (the rest of data/ is gitignored)
 │
 ├── literature/                       one snapshot file per paper + README + template
+├── slides/                           the ENG40008 presentation deck (slidev; deployed at /slides/)
 ├── assets/                           committed figures (regenerable; commands in
 │                                     docs/research/results)
 ├── docs/                             THIS SITE (vitepress; sources + public/assets)
@@ -83,4 +83,4 @@ The 2026-11-24 consolidation renamed the UNS paths: `Drive-Station-01` -> `Power
 
 ## Data handling
 
-Tracked in git: the canonical collect CSVs and the vib export (the suite's runtime inputs; see `.gitignore`). Gitignored: `data/serial/*` beyond the canonical captures, `data/analysis/*` beyond the vib export, bench runs, suite logs beyond committed green logs, `.pio/`.
+Tracked in git: the raw capture campaign (`data/raw/`), the canonical collect CSVs, and the vib export (the suite's runtime inputs; see `.gitignore`). Gitignored: `data/serial/*` beyond the canonical captures, `data/analysis/*` beyond the vib export, bench runs, suite logs beyond committed green logs, `.pio/`.

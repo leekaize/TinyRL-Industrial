@@ -27,7 +27,7 @@ pio device monitor                          # 115200, USB-CDC
 
 ## Build environments
 
-One env per node-config in `platformio.ini` (lines 46-182). The `_cond` envs are the deployed cond-era firmware; the plain and `_rel` envs keep the era ablation arms runnable.
+One env per node-config in `platformio.ini`. The `_cond` envs are the deployed cond-era firmware; the plain and `_rel` envs keep the era ablation arms runnable.
 
 | Env | Node | Observation era |
 |---|---|---|

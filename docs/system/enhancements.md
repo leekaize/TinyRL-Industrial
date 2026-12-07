@@ -35,7 +35,7 @@ Ablation: each detection-chain row is removable at build time via the `ABL_*` sw
 | B3 | One-shot labels, no re-asks | A label names every open occurrence; recognition on revisit is 0-ask by construction; the sticky release bounds a hold's life | Repeated asks for the same state (operator noise) | Bench run-20261122-123134: re-tour asks 0, redundant 0 |
 | B4 | False-alarm feedback | `onFeedbackNormal` desensitizes, `onFeedbackFault` sharpens; pos_acc_ voided at the label (the answered ask closes its own case) | Post-label alarm flapping from a stale reservoir (run-112814 flaps) | Stage 2; run-112814 regression fixed in 22f |
 | B5 | Mixed-batch protections | A label rescaling the input frame drops optimizer traces; relabeled episodes never refine centroids; fault episodes never refine | A label poisoning the predictor or dragging a centroid across states | Frame-switch [WHY] prints; the relabelled refine guard (episode.cpp) |
-| B6 | Streaming plasticity discipline | Bounded OBGD updates at the floor rate once a condition's band says converged; the Dohare correlates logged (`[PLAST]`) | Loss of plasticity / dead units over 100k steps | Plasticity audit: dead 0.00, mean abs w +128%, eff rank 4.51 -> 1.88 (100k bench, 2026-11-20) |
+| B6 | Streaming plasticity discipline | Bounded StreamingOptimizer updates at the floor rate once a condition's band says converged; the Dohare correlates logged (`[PLAST]`) | Loss of plasticity / dead units over 100k steps | Plasticity audit: dead 0.00, mean abs w +128%, eff rank 4.51 -> 1.88 (100k bench, 2026-11-20) |
 | B7 | Persistence | model.bin + net.bin + conditions.jsonl + pending.jsonl on LittleFS; autosave <= 5 min (flash-wear budget); versioned blobs | Relearning after every reboot; flash wear | Stage 3: save/reload round-trip asserted; stage 2 persistence |
 | B8 | Determinism | Fixed `SEED=12345`; assert-based suite; every number regenerates from `tests/` | Undocumented seed dependence | Suite green on demand; the 2026-11-20 seed resolution |
 
@@ -43,13 +43,13 @@ Ablation: each detection-chain row is removable at build time via the `ABL_*` sw
 
 | # | Enhancement | Mechanism | Prevents | Proof |
 |---|---|---|---|---|
-| C1 | UNS two-way schema | 5 MQTT topics (4 State/* up, Action/feedback down), UNS-pattern paths, publish on state/condition change only; labels flow down as Action/feedback | Raw telemetry flooding upstream; oracle-locked integrations | RQ2: 113 semantic msgs vs 4,800 raw vectors = 42x fewer (2,400-step tour) |
+| C1 | UNS two-way schema | 5 MQTT topics (4 State/* up, Action/feedback down), UNS-pattern paths, publish on state/condition change only; labels flow down as Action/feedback | Raw telemetry flooding upstream; oracle-locked integrations | RQ2: 121 messages vs 2,714 raw vectors = 22x fewer on the recorded 1,357-step tour (run-20261122-203729) |
 | C2 | Real-data fixture | The MODBUS collect campaign (150 rows/condition, labeled-only loading) is the default world for suite + bench + figures | Evaluating only on synthetic data | REALMODE line, suite stage 6 |
 | C3 | 1-second ramp synthesis | One synthesized midpoint row per ordered block pair (linear in raw feature space, confirmed tail -> confirmed head); DEFAULT ON; `TINYRL_RAMP_SYNTH=0` ablates | Evaluating on unphysical instant switches; unconfirmed operator rows entering the model (labeled-only loader) | Suite green in all three fixture configurations |
 | C4 | Explainability telemetry | `[WHY]` names the evidence chain per decision (which term charged, which band judged, which grace applies); `[RAW]` carries score/gate/rag/gate_r/acc/posref; prints carry the node id | Undiagnosable field behavior; two-node log ambiguity | The 2026-11-22f/g churn traces were read from these lines |
 | C5 | Operator-facing tripwire | Quiet-unmatched counter (`qum=`, report every 1000) watching the Settles-myopia blind region | A gated learner staying confidently blind to whole regions | Stage 4 TRIPCHECK |
 | C6 | Per-modality feature identity | Feature order/units = model identity; the vib locked to 4 features (1,348 params both nodes); META ships true names/units to the bench | Figure/axis mismatches; param creep | Stage 6 META; tools/feature_selection.py lock |
-| C7 | MCU deployment discipline | PlatformIO envs per era; static footprints measured per env (17-18% RAM / 31-32% flash); 5 us/step host proxy | Shipping a regression that breaks the MCU budget | run_mcu.sh builds; paper Table III footprints |
+| C7 | MCU deployment discipline | PlatformIO envs per era; static footprints measured per env (17-18% RAM / 31-32% flash); 5 us/step host proxy | Shipping a regression that breaks the MCU budget | run_mcu.sh builds; paper Table II footprints |
 
 ## What the base core provides (unchanged)
 

@@ -9,8 +9,8 @@ stateDiagram-v2
     [*] --> IDLE: fresh flash
     IDLE --> LEARN: s key or start action
     LEARN --> MON: CAL freezes ranges, FIT sets theta
-    MON --> ALARM: evidence crosses the trigger, cond era. legacy z: score above theta 5 steps
-    ALARM --> MON: 60 quiet steps close the episode
+    MON --> ALARM: evidence reaches the trigger with the breach standing
+    ALARM --> MON: evidence leaks below the clear level, the episode closes
     ALARM --> MON: normal feedback, theta up 10 percent
     MON --> IDLE: reset command, factory reset
 ```

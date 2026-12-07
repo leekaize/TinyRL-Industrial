@@ -39,7 +39,7 @@ An `open` event with `condition_id:"unknown"` is the node asking a question: the
 | Action | Payload example | Effect |
 |---|---|---|
 | `start` | `{"action":"start"}` | begin learning on a representative machine state; the CAL baseline auto-registers as `op_stopped`. With the PM1125H meter in the feature set, commission on a RUNNING state (PF is NaN at no load) |
-| `label` | `{"action":"label","label":"belt_slip","by":"agent-01","batch":"P0001"}` | label the STORED batch; late labels work, the episode relabels too. Omit `batch` to label the live episode directly |
+| `label` | `{"action":"label","label":"belt_slip","kind":"fault","by":"agent-01","batch":"P0001"}` | label the STORED batch; late labels work, the episode relabels too. Omit `batch` to label the live episode directly. `kind` is `normal` or `fault`; it defaults to `fault` (a fault label sharpens theta, a normal label desensitises it) |
 | `discard` | `{"action":"discard","batch":"P0001"}` | drop the batch, model untouched; the node will ask again next occurrence |
 | `normal` | `{"action":"normal"}` | false alarm: theta +10% |
 | `fault` | `{"action":"fault"}` | sharpen: theta -5% |
