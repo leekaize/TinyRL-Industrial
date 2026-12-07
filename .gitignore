@@ -18,9 +18,6 @@ data/serial/*
 data/analysis/*
 !data/analysis/vib_4feat.csv
 
-# personal: not part of the public repo
-.personal
-
 # docs site (vitepress): sources in docs/, build output and cache stay local
 node_modules/
 docs/.vitepress/cache/

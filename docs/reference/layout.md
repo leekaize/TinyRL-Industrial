@@ -83,4 +83,4 @@ The 2026-11-24 consolidation renamed the UNS paths: `Drive-Station-01` -> `Power
 
 ## Data handling
 
-Tracked in git: the canonical collect CSVs and the vib export (the suite's runtime inputs; see `.gitignore`). Gitignored: `data/serial/*` beyond the canonical captures, `data/analysis/*` beyond the vib export, bench runs, suite logs beyond committed green logs, `.pio/`, `.personal/` (session handoffs, Anki deck).
+Tracked in git: the canonical collect CSVs and the vib export (the suite's runtime inputs; see `.gitignore`). Gitignored: `data/serial/*` beyond the canonical captures, `data/analysis/*` beyond the vib export, bench runs, suite logs beyond committed green logs, `.pio/`.
