@@ -42,9 +42,9 @@ static bool decode6(const uint8_t* b, float& x, float& y, float& z) {
 // Portable across ESP32 / ESP32-S3: the default constructor selects a valid
 // SPI peripheral on any target (VSPI/HSPI names don't exist on the S3).
 // Pin routing is fully controlled by the explicit begin() call below.
-constexpr uint8_t  PIN_CS   = 5;
+constexpr uint8_t  PIN_CS   = 15;
 constexpr uint8_t  PIN_SCK  = 18;
-constexpr uint8_t  PIN_MISO = 21;   // S3: 19/20 are USB D-/D+
+constexpr uint8_t  PIN_MISO = 16;
 constexpr uint8_t  PIN_MOSI = 17;   // S3: GPIO23 does not exist
 constexpr uint32_t SPI_HZ   = 1000000;
 

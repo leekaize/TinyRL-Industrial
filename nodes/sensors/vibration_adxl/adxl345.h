@@ -6,8 +6,8 @@
 // Transport is compile-time: -DUSE_SPI=0 selects I2C (default is SPI;
 // SPI proved robust near the motor in the MVP).
 //
-// SPI wiring (YD-ESP32-S3): VCC->3V3 GND->GND CS->GPIO5
-//   SCL->SCK(18) SDA->MOSI(17) SDO->MISO(21)   (S3: 19/20 are USB D-/D+)
+// SPI wiring (YD-ESP32-S3): VCC->3V3 GND->GND CS->GPIO15
+//   SCL->SCK(18) SDA->MOSI(17) SDO->MISO(16)
 // I2C: addr 0x53 (0x1D if SDO is high), 100 kHz.
 // =====================================================================
 #pragma once
